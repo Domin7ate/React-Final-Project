@@ -182,13 +182,15 @@ main {
 
 .movies-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 20px;
-  max-width: 1200px;
-  justify-content: center;
-  margin: -20px auto;
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  gap: 24px;
 }
 
+.movies-grid img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
 .movie-card {
   width: 100%;
   margin: 0 auto;
