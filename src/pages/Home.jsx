@@ -1,10 +1,14 @@
 import { useEffect, useState } from "react";
+import MovieCard from "../ui/MovieCard";
+import { useSearchParams } from "react-router-dom";
 
 function Home() {
   const [movies, setMovies] = useState([]);
   const [sortOrder, setSortOrder] = useState("default");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [searchParams] = useSearchParams();
+  const search = searchParams.get("search") || "Christmas";
 
   useEffect(() => {
     async function getMovies(search = "Christmas") {
@@ -29,8 +33,8 @@ function Home() {
       }
     }
 
-    getMovies();
-  }, []);
+    getMovies(search);
+  }, [search]);
 
   const sortedMovies = [...movies].sort((a, b) => {
     switch (sortOrder) {
@@ -51,7 +55,8 @@ function Home() {
     <main>
       <div className="controls">
         <p id="resultsInfo" className="resultsInfo">
-          <span>Showing: </span>Christmas Movies
+          <span>Showing: </span>
+          {search} Movies
         </p>
         <div>
           <label htmlFor="sortSelect">Sort:</label>
@@ -75,13 +80,7 @@ function Home() {
         {!loading &&
           !error &&
           sortedMovies.map((movie) => (
-            <article className="movie-card" key={movie.imdbID}>
-              {movie.Poster && movie.Poster !== "N/A" && (
-                <img src={movie.Poster} alt={`${movie.Title} poster`} />
-              )}
-              <h2>{movie.Title}</h2>
-              <p>{movie.Year}</p>
-            </article>
+            <MovieCard key={movie.imdbID} movie={movie} />
           ))}
       </div>
       <div id="loading-spinner" style={{ display: loading ? "block" : "none" }}>

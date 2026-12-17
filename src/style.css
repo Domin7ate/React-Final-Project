@@ -209,7 +209,7 @@ main {
 }
 
 .movie-card__title {
-  font-size: 16px;
+  font-size: 12px;
   margin: 10px 0 5px 0;
 }
 
@@ -318,7 +318,7 @@ footer {
     margin-bottom: 12px;
   }
   .logo__title {
-    font-size: 24px;
+    font-size: 12px;
     margin-left: 8px;
   }
   .search-form__input {
@@ -338,6 +338,6 @@ footer {
     gap: 12px;
   }
   .movie-card__title {
-    font-size: 14px;
+    font-size: 12px;
   }
 }
